@@ -103,7 +103,7 @@ NOTE: If using self-hosted runners, you will also need to update `.github\action
               Save-Module -Name AZ -RequiredVersion 12.5.0 -path "/usr/share/az_12.5.0"
             }
           shell: pwsh
-    ```
+   ```
 
 - **Status:** As we are not the team who owns Azure PowerShell or the Azure PowerShell Task, we are actively investigating the cause and will report the issue once confirmed to the applicable team(s). Updates will be provided as new information becomes available within the [original GitHub issue](https://github.com/Azure/ALZ-Bicep/issues/907). In the interim, pinning the Az version to 12.5.0 in your pipeline configurations is the recommended workaround if you encounter this issue.
 
