@@ -26,8 +26,6 @@ This page lists the known issues and limitations currently present in ALZ-Bicep.
 
   **Azure DevOps Workaround**
 
-Updates to `.github\actions\bicep-deploy\action.yaml`
-
   **Before:**
 
   ```yaml
@@ -54,20 +52,7 @@ Updates to `.github\actions\bicep-deploy\action.yaml`
       preferredAzurePowerShellVersion: 12.5.0
   ```
 
-  NOTE: If using self-hosted agents, you will also need to update `.pipelines/helpers/bicep-installer.yaml` to remove the PowerShell Actions which install the latest version of Azure PowerShell. Replace them with a script that installs the desired version of Azure PowerShell as shown below:
-
-  ```yaml
-  - pwsh: |
-        if(!(Test-Path -Path "/usr/share/az_12.5.0")) {
-          mkdir "/usr/share/az_12.5.0"
-          Save-Module -Name AZ -RequiredVersion 12.5.0 -path "/usr/share/az_12.5.0"
-        }
-    displayName: Install AZ PowerShell Version 12.5.0
-  ```
-
   **GitHub Actions Workaround**
-
-Updates to `.github\actions\bicep-deploy\action.yaml`
 
   **Before:**
 
@@ -90,20 +75,8 @@ Updates to `.github\actions\bicep-deploy\action.yaml`
     - name: Run Bicep Deploy
       uses: azure/powershell@v2
       with:
-        azPSVersion: 12.5.0
+        azPSVersion: '12.5.0'
   ```
-
-NOTE: If using self-hosted runners, you will also need to update `.github\actions\bicep-installer\action.yaml` to remove the PowerShell Actions which install the latest version of Azure PowerShell. Replace them with a script that installs the desired version of Azure PowerShell as shown below:
-
-  ```yaml
-  - name: Add Az Module to Runner
-          run: |
-            if(!(Test-Path -Path "/usr/share/az_12.5.0")) {
-              mkdir "/usr/share/az_12.5.0"
-              Save-Module -Name AZ -RequiredVersion 12.5.0 -path "/usr/share/az_12.5.0"
-            }
-          shell: pwsh
-   ```
 
 - **Status:** As we are not the team who owns Azure PowerShell or the Azure PowerShell Task, we are actively investigating the cause and will report the issue once confirmed to the applicable team(s). Updates will be provided as new information becomes available within the [original GitHub issue](https://github.com/Azure/ALZ-Bicep/issues/907). In the interim, pinning the Az version to 12.5.0 in your pipeline configurations is the recommended workaround if you encounter this issue.
 
